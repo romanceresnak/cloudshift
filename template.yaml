@@ -1,0 +1,287 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  CloudShift - migrate a running serverless order service to a new DynamoDB data model
+  while it keeps accepting requests, and verify data integrity before cutover.
+
+Parameters:
+  Prefix:
+    Type: String
+    Default: cloudshift
+    Description: Name prefix for tables and queues
+  DemoKey:
+    Type: String
+    NoEcho: true
+    MinLength: 12
+    Description: Shared secret for migrate, seed and reset (header x-demo-key). Orders and reads stay public.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    MemorySize: 256
+    Timeout: 30
+    CodeUri: src/
+    LoggingConfig:
+      LogFormat: JSON
+    Environment:
+      Variables:
+        CONTROL_TABLE: !Ref ControlTable
+        OPERATIONS_TABLE: !Ref OperationsTable
+        BLUE_TABLE: !Ref BlueOrdersTable
+        GREEN_TABLE: !Ref GreenOrdersTable
+        ORDERS_QUEUE_URL: !Ref OrdersQueue
+        SYNC_DLQ_URL: !Ref SyncDlq
+        REPORTS_BUCKET: !Ref ReportsBucket
+
+Resources:
+  # ------------------------------------------------------------------ data
+  ControlTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub ${Prefix}-control
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
+      KeySchema: [{ AttributeName: pk, KeyType: HASH }]
+
+  OperationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub ${Prefix}-operations
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: operationId, AttributeType: S }]
+      KeySchema: [{ AttributeName: operationId, KeyType: HASH }]
+      TimeToLiveSpecification: { AttributeName: ttl, Enabled: true }
+
+  BlueOrdersTable:           # V1: one item per order, keyed by orderId only
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub ${Prefix}-orders-v1
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: orderId, AttributeType: S }]
+      KeySchema: [{ AttributeName: orderId, KeyType: HASH }]
+      StreamSpecification: { StreamViewType: NEW_AND_OLD_IMAGES }
+
+  GreenOrdersTable:          # V2: orders of one customer live in one partition
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub ${Prefix}-orders-v2
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: PK, AttributeType: S }
+        - { AttributeName: SK, AttributeType: S }
+      KeySchema:
+        - { AttributeName: PK, KeyType: HASH }
+        - { AttributeName: SK, KeyType: RANGE }
+
+  OrdersQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub ${Prefix}-orders.fifo
+      FifoQueue: true
+      ContentBasedDeduplication: false
+      VisibilityTimeout: 60
+      RedrivePolicy: { deadLetterTargetArn: !GetAtt OrdersDlq.Arn, maxReceiveCount: 20 }
+
+  OrdersDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub ${Prefix}-orders-dlq.fifo
+      FifoQueue: true
+      MessageRetentionPeriod: 1209600
+
+  SyncDlq:                   # stream records that could not be applied to Green = a gap
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub ${Prefix}-sync-dlq
+      MessageRetentionPeriod: 1209600
+
+  ReportsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules: [{ Id: expire-reports, Status: Enabled, ExpirationInDays: 30 }]
+
+  # ------------------------------------------------------------------ application
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers_api.handler
+      Environment:
+        Variables:
+          STATE_MACHINE_ARN: !Ref MigrationStateMachine
+          DEMO_KEY: !Ref DemoKey
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ControlTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref OperationsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref BlueOrdersTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref GreenOrdersTable }
+        - SQSSendMessagePolicy: { QueueName: !GetAtt OrdersQueue.QueueName }
+        - S3ReadPolicy: { BucketName: !Ref ReportsBucket }
+        - StepFunctionsExecutionPolicy: { StateMachineName: !GetAtt MigrationStateMachine.Name }
+        - Statement:
+            - Effect: Allow
+              Action: sqs:GetQueueAttributes
+              Resource: !GetAtt OrdersQueue.Arn
+      Events:
+        Root:
+          Type: HttpApi
+          Properties: { Path: /, Method: GET }
+        Proxy:
+          Type: HttpApi
+          Properties: { Path: '/{proxy+}', Method: ANY }
+
+  WriterFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers_writer.handler
+      Timeout: 10
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ControlTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref OperationsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref BlueOrdersTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref GreenOrdersTable }
+        - SQSPollerPolicy: { QueueName: !GetAtt OrdersQueue.QueueName }
+        - Statement:
+            - Effect: Allow
+              Action: dynamodb:ConditionCheckItem
+              Resource: !GetAtt ControlTable.Arn
+      Events:
+        Orders:              # mapping logical id: WriterFunctionOrders (paused during cutover)
+          Type: SQS
+          Properties:
+            Queue: !GetAtt OrdersQueue.Arn
+            BatchSize: 10
+            FunctionResponseTypes: [ReportBatchItemFailures]
+
+  SyncFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers_sync.handler
+      Timeout: 60
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ControlTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref GreenOrdersTable }
+      Events:
+        BlueStream:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt BlueOrdersTable.StreamArn
+            StartingPosition: LATEST
+            BatchSize: 100
+            BisectBatchOnFunctionError: true
+            MaximumRetryAttempts: 10
+            MaximumRecordAgeInSeconds: 3600
+            FunctionResponseTypes: [ReportBatchItemFailures]
+            DestinationConfig:
+              OnFailure: { Type: SQS, Destination: !GetAtt SyncDlq.Arn }
+
+  BackfillFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers_backfill.handler
+      Timeout: 120
+      MemorySize: 512
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ControlTable }
+        - DynamoDBReadPolicy: { TableName: !Ref BlueOrdersTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref GreenOrdersTable }
+
+  ValidateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers_validate.handler
+      Timeout: 300
+      MemorySize: 1024
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ControlTable }
+        - DynamoDBReadPolicy: { TableName: !Ref BlueOrdersTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref GreenOrdersTable }
+        - Statement:
+            - Effect: Allow
+              Action: sqs:GetQueueAttributes
+              Resource: !GetAtt SyncDlq.Arn
+
+  StepsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers_steps.handler
+      Timeout: 180
+      MemorySize: 512
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ControlTable }
+        - DynamoDBReadPolicy: { TableName: !Ref OperationsTable }
+        - DynamoDBReadPolicy: { TableName: !Ref GreenOrdersTable }
+        - S3WritePolicy: { BucketName: !Ref ReportsBucket }
+        - Statement:
+            - Effect: Allow
+              Action: sqs:GetQueueAttributes
+              Resource: !GetAtt OrdersQueue.Arn
+
+  # ------------------------------------------------------------------ migration workflow
+  MigrationStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: !Sub ${Prefix}-migration
+      Type: STANDARD
+      DefinitionUri: statemachine/migration.asl.json
+      DefinitionSubstitutions:
+        StepsFunctionArn: !GetAtt StepsFunction.Arn
+        BackfillFunctionArn: !GetAtt BackfillFunction.Arn
+        ValidateFunctionArn: !GetAtt ValidateFunction.Arn
+        WriterMappingUuid: !Ref WriterFunctionOrders
+      Policies:
+        - LambdaInvokePolicy: { FunctionName: !Ref StepsFunction }
+        - LambdaInvokePolicy: { FunctionName: !Ref BackfillFunction }
+        - LambdaInvokePolicy: { FunctionName: !Ref ValidateFunction }
+        - Statement:
+            - Effect: Allow
+              Action: lambda:UpdateEventSourceMapping
+              Resource: !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:event-source-mapping:${WriterFunctionOrders}
+
+  # ------------------------------------------------------------------ alarms
+  SyncGapAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub ${Prefix}-sync-gap
+      AlarmDescription: Stream changes could not be applied to Green. Cutover is blocked until resolved.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{ Name: QueueName, Value: !GetAtt SyncDlq.QueueName }]
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+  StuckOrdersAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub ${Prefix}-orders-dlq
+      AlarmDescription: Order operations that could not be applied after 20 attempts.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{ Name: QueueName, Value: !GetAtt OrdersDlq.QueueName }]
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+Outputs:
+  AppUrl:
+    Description: Dashboard and API (the same address before, during and after migration)
+    Value: !Sub https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/
+  StateMachineArn:
+    Value: !Ref MigrationStateMachine
+  ReportsBucketName:
+    Value: !Ref ReportsBucket
+  OrdersQueueUrl:
+    Value: !Ref OrdersQueue

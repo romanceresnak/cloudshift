@@ -1,0 +1,33 @@
+{
+  "url": "http://127.0.0.1:8080",
+  "seconds": 120,
+  "rate": 3.0,
+  "sent": 360,
+  "httpCodes": {
+    "202": 360
+  },
+  "accepted": 360,
+  "acceptMs": {
+    "p50": 26.1,
+    "p95": 712.1,
+    "max": 1626.8
+  },
+  "acceptToAppliedS": {
+    "p50": 0.04,
+    "p95": 2.62,
+    "max": 7.11
+  },
+  "operations": {
+    "done": 360,
+    "rejected": 0,
+    "neverApplied": 0
+  },
+  "orders": {
+    "envAtCheck": "green",
+    "createdByClient": 203,
+    "alive": 195,
+    "missing": 0,
+    "duplicated": 0,
+    "deletedButVisible": 0
+  }
+}

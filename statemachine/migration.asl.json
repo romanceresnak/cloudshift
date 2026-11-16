@@ -1,0 +1,380 @@
+{
+  "Comment": "CloudShift: prepare Green next to Blue, copy and sync data, validate, hold writes, cut over, report. Any failure before cutover returns users to Blue.",
+  "StartAt": "Preflight",
+  "States": {
+    "Preflight": {
+      "Type": "Task",
+      "Comment": "Checks Blue is active and Green is empty, then sets phase SYNCING: stream sync starts before the copy.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${StepsFunctionArn}",
+        "Payload": {
+          "action": "preflight",
+          "input.$": "$"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "MaxAttempts": 3
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "Abort"
+        }
+      ],
+      "Next": "CopyExistingOrders"
+    },
+    "CopyExistingOrders": {
+      "Type": "Map",
+      "Comment": "Parallel scan segments. Only counts and resume keys pass through Step Functions, never orders.",
+      "ItemsPath": "$.segments",
+      "MaxConcurrency": 4,
+      "ItemProcessor": {
+        "ProcessorConfig": {
+          "Mode": "INLINE"
+        },
+        "StartAt": "CopySegment",
+        "States": {
+          "CopySegment": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "Parameters": {
+              "FunctionName": "${BackfillFunctionArn}",
+              "Payload.$": "$"
+            },
+            "OutputPath": "$.Payload",
+            "Retry": [
+              {
+                "ErrorEquals": [
+                  "States.ALL"
+                ],
+                "IntervalSeconds": 2,
+                "MaxAttempts": 3,
+                "BackoffRate": 2
+              }
+            ],
+            "Next": "SegmentDone?"
+          },
+          "SegmentDone?": {
+            "Type": "Choice",
+            "Choices": [
+              {
+                "Variable": "$.done",
+                "BooleanEquals": true,
+                "Next": "SegmentCopied"
+              }
+            ],
+            "Default": "CopySegment"
+          },
+          "SegmentCopied": {
+            "Type": "Succeed"
+          }
+        }
+      },
+      "ResultPath": null,
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "Abort"
+        }
+      ],
+      "Next": "MarkValidating"
+    },
+    "MarkValidating": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${StepsFunctionArn}",
+        "Payload": {
+          "action": "phase",
+          "phase": "VALIDATING",
+          "input.$": "$"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "Abort"
+        }
+      ],
+      "Next": "ValidateCandidate"
+    },
+    "ValidateCandidate": {
+      "Type": "Task",
+      "Comment": "Users still write to Blue. Lag is allowed; a content difference is a transformation bug.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${ValidateFunctionArn}",
+        "Payload": {
+          "mode": "candidate",
+          "input.$": "$"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "MaxAttempts": 3
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "Abort"
+        }
+      ],
+      "Next": "CandidateOk?"
+    },
+    "CandidateOk?": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.ok",
+          "BooleanEquals": true,
+          "Next": "HoldWrites"
+        }
+      ],
+      "Default": "Abort"
+    },
+    "HoldWrites": {
+      "Type": "Task",
+      "Comment": "writes=HELD and epoch+1 in one conditional update. A write that is already running fails its fence check.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${StepsFunctionArn}",
+        "Payload": {
+          "action": "hold",
+          "input.$": "$"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "Abort"
+        }
+      ],
+      "Next": "PauseQueueConsumer"
+    },
+    "PauseQueueConsumer": {
+      "Type": "Task",
+      "Comment": "Stops polling so held messages wait in the queue instead of being retried. Correctness comes from the fence, not from this.",
+      "Resource": "arn:aws:states:::aws-sdk:lambda:updateEventSourceMapping",
+      "Parameters": {
+        "Uuid": "${WriterMappingUuid}",
+        "Enabled": false
+      },
+      "ResultPath": null,
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "Abort"
+        }
+      ],
+      "Next": "LetStreamDrain",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 4,
+          "BackoffRate": 2
+        }
+      ]
+    },
+    "LetStreamDrain": {
+      "Type": "Wait",
+      "Comment": "A moment for the stream to deliver the last Blue changes. Whatever is still missing, final validation copies from frozen Blue.",
+      "Seconds": 2,
+      "Next": "ValidateFinal"
+    },
+    "ValidateFinal": {
+      "Type": "Task",
+      "Comment": "Blue is frozen. Reconcile any lag from Blue, then require an exact match.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${ValidateFunctionArn}",
+        "Payload": {
+          "mode": "final",
+          "input.$": "$"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "MaxAttempts": 3
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "Abort"
+        }
+      ],
+      "Next": "FinalOk?"
+    },
+    "FinalOk?": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.ok",
+          "BooleanEquals": true,
+          "Next": "Cutover"
+        }
+      ],
+      "Default": "Abort"
+    },
+    "Cutover": {
+      "Type": "Task",
+      "Comment": "active=green, writes=OPEN, epoch+1 in one conditional update.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${StepsFunctionArn}",
+        "Payload": {
+          "action": "cutover",
+          "input.$": "$"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error",
+          "Next": "Abort"
+        }
+      ],
+      "Next": "ResumeQueueConsumer"
+    },
+    "ResumeQueueConsumer": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::aws-sdk:lambda:updateEventSourceMapping",
+      "Parameters": {
+        "Uuid": "${WriterMappingUuid}",
+        "Enabled": true
+      },
+      "ResultPath": null,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 5,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "Report"
+    },
+    "Report": {
+      "Type": "Task",
+      "Comment": "Waits for the queue to drain, then audits every operation against Green and writes the report to S3.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${StepsFunctionArn}",
+        "Payload": {
+          "action": "report",
+          "input.$": "$"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2
+        }
+      ],
+      "End": true
+    },
+    "Abort": {
+      "Type": "Task",
+      "Comment": "Before cutover: back to Blue with writes open. After cutover: nothing is switched back.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${StepsFunctionArn}",
+        "Payload": {
+          "action": "abort",
+          "input.$": "$"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 5,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "ReopenQueueConsumer"
+    },
+    "ReopenQueueConsumer": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::aws-sdk:lambda:updateEventSourceMapping",
+      "Parameters": {
+        "Uuid": "${WriterMappingUuid}",
+        "Enabled": true
+      },
+      "ResultPath": null,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 5,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "MigrationRefused"
+    },
+    "MigrationRefused": {
+      "Type": "Fail",
+      "Error": "MigrationAborted",
+      "Cause": "Validation or a step failed. See the migration record and the execution history."
+    }
+  }
+}

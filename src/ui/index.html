@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudShift</title>
+<style>
+  :root { --bg:#0e1420; --panel:#161e2e; --line:#26324a; --text:#e6ebf5; --mute:#8b98b4;
+          --blue:#3b82f6; --green:#22c55e; --amber:#f59e0b; --red:#ef4444; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:16px; padding:14px 24px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; letter-spacing:.3px; }
+  header .sub { color:var(--mute); }
+  main { padding:18px 24px; display:grid; gap:16px; grid-template-columns: 1fr 1fr; max-width:1280px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .wide { grid-column: 1 / -1; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.8px; color:var(--mute); margin:0 0 10px; }
+  .envs { display:grid; grid-template-columns: 1fr 120px 1fr; align-items:center; gap:10px; }
+  .env { border:2px solid var(--line); border-radius:10px; padding:12px; min-height:128px; opacity:.6; transition:.3s; }
+  .env.active { opacity:1; }
+  .env.blue.active { border-color:var(--blue); box-shadow:0 0 0 3px #3b82f633; }
+  .env.green.active { border-color:var(--green); box-shadow:0 0 0 3px #22c55e33; }
+  .env h3 { margin:0 0 4px; font-size:16px; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:99px; font-size:11px; font-weight:600; background:var(--line); color:var(--mute); }
+  .badge.on { background:var(--text); color:var(--bg); }
+  .flow { text-align:center; color:var(--mute); font-size:12px; }
+  .flow .arrow { font-size:28px; letter-spacing:-4px; }
+  .flow.live .arrow { color:var(--green); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .phases { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+  .phase { padding:4px 10px; border-radius:6px; background:#0b111b; color:var(--mute); font-size:12px; border:1px solid var(--line); }
+  .phase.done { color:var(--text); }
+  .phase.now { background:var(--amber); color:#111; border-color:var(--amber); font-weight:600; }
+  .phase.bad { background:var(--red); color:#fff; border-color:var(--red); font-weight:600; }
+  .kv { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; }
+  .kv div { background:#0b111b; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .kv b { display:block; font-size:20px; font-variant-numeric: tabular-nums; }
+  .kv span { color:var(--mute); font-size:12px; }
+  button { background:#22304a; color:var(--text); border:1px solid #33456a; border-radius:7px; padding:7px 12px; cursor:pointer; font:inherit; }
+  button:hover { background:#2b3c5c; }
+  button.primary { background:var(--green); border-color:var(--green); color:#062b14; font-weight:600; }
+  button.danger { background:transparent; border-color:var(--red); color:var(--red); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  canvas { width:100%; height:180px; display:block; }
+  .legend { display:flex; gap:14px; color:var(--mute); font-size:12px; margin-top:6px; }
+  .legend i { display:inline-block; width:10px; height:3px; vertical-align:middle; margin-right:4px; }
+  pre { background:#0b111b; border:1px solid var(--line); border-radius:8px; padding:10px; max-height:220px; overflow:auto; font-size:12px; margin:0; white-space:pre-wrap; }
+  .ok { color:var(--green); } .bad { color:var(--red); } .mute { color:var(--mute); }
+  a { color:#7fb0ff; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .kv { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CloudShift</h1>
+  <span class="sub">live migration of an order service to a new DynamoDB data model · same URL before, during and after</span>
+</header>
+<main>
+  <section class="panel wide">
+    <div class="envs">
+      <div class="env blue" id="env-blue">
+        <h3>Blue <span class="badge" id="b-blue">standby</span></h3>
+        <div class="mute">orders-v1 · PK orderId</div>
+        <div class="mute">list orders = Scan + filter</div>
+        <div style="margin-top:8px" id="blue-info"></div>
+      </div>
+      <div class="flow" id="flow"><div class="arrow">›››</div><div id="flow-text">idle</div></div>
+      <div class="env green" id="env-green">
+        <h3>Green <span class="badge" id="b-green">standby</span></h3>
+        <div class="mute">orders-v2 · PK CUSTOMER#id · SK ORDER#id</div>
+        <div class="mute">list orders = Query one partition</div>
+        <div style="margin-top:8px" id="green-info"></div>
+      </div>
+    </div>
+    <div class="phases" id="phases"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Control</h2>
+    <div class="kv">
+      <div><b id="k-epoch">–</b><span>epoch</span></div>
+      <div><b id="k-writes">–</b><span>writes</span></div>
+      <div><b id="k-waiting">–</b><span>waiting in queue</span></div>
+      <div><b id="k-held">–</b><span>writes held (ms)</span></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button onclick="seed()">Seed 500 orders</button>
+      <button class="primary" onclick="migrate('v2')">Migrate architecture</button>
+      <button onclick="migrate('v2-broken')">Migrate with a broken transform</button>
+      <button class="danger" onclick="resetAll()">Reset demo</button>
+    </div>
+    <div style="margin-top:10px" id="report"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Traffic from this browser</h2>
+    <div class="row">
+      <button id="load-btn" onclick="toggleLoad()">Start order traffic</button>
+      <label class="mute">rate <input type="range" min="1" max="20" value="5" id="rate" oninput="rateLbl.textContent=this.value"> <span id="rateLbl">5</span>/s</label>
+      <button onclick="verify()">Verify my orders</button>
+    </div>
+    <div class="kv" style="margin-top:12px">
+      <div><b id="c-sent">0</b><span>sent</span></div>
+      <div><b id="c-acc">0</b><span>202 accepted</span></div>
+      <div><b id="c-done">0</b><span>confirmed applied</span></div>
+      <div><b id="c-err">0</b><span>HTTP errors</span></div>
+    </div>
+    <div class="kv" style="margin-top:10px">
+      <div><b id="c-p95">–</b><span>p95 accept (ms)</span></div>
+      <div><b id="c-e2e">–</b><span>p95 accept→applied (s)</span></div>
+      <div><b id="c-pending">0</b><span>not yet applied</span></div>
+      <div><b id="c-rcu">–</b><span>RCU to list 1 customer</span></div>
+    </div>
+    <div id="verify" style="margin-top:10px" class="mute"></div>
+  </section>
+
+  <section class="panel wide">
+    <h2>Last 3 minutes</h2>
+    <canvas id="chart" width="1200" height="180"></canvas>
+    <div class="legend"><span><i style="background:#7fb0ff"></i>p95 accept latency (ms)</span>
+      <span><i style="background:var(--amber)"></i>operations waiting in queue</span>
+      <span><i style="background:var(--green)"></i>accept→applied p95 (×100 ms)</span>
+      <span><i style="background:var(--red)"></i>hold / cutover</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Validation of the candidate</h2>
+    <pre id="val-c" class="mute">not run yet</pre>
+  </section>
+  <section class="panel">
+    <h2>Final validation (writes held)</h2>
+    <pre id="val-f" class="mute">not run yet</pre>
+  </section>
+</main>
+
+<script>
+const PHASES = ["IDLE","SYNCING","VALIDATING","HOLD","CUTOVER","COMPLETED"];
+const $ = id => document.getElementById(id);
+let demoKey = "";
+const api = (path, opts={}) => fetch(path, {headers:{"content-type":"application/json", "x-demo-key": demoKey}, ...opts});
+async function control(path, body) {
+  if (!demoKey) demoKey = prompt("Demo key (the DemoKey you deployed with):") || "";
+  const r = await api(path, {method:"POST", body: JSON.stringify(body)});
+  if (r.status === 403) demoKey = "";
+  return r;
+}
+const S = { running:false, timer:null, sent:0, acc:0, done:0, err:0, accLat:[], e2e:[], pending:new Map(),
+            mine:new Map(), series:[], status:null, lastRcuAt:0 };
+const CUSTOMERS = Array.from({length:20}, (_, i) => "c-" + String(i).padStart(3, "0"));
+const STATUSES = ["PAID","SHIPPED","DELIVERED"];
+const uuid = () => crypto.randomUUID();
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const p95 = a => { if (!a.length) return null; const s=[...a].sort((x,y)=>x-y); return s[Math.min(s.length-1, Math.floor(s.length*.95))]; };
+
+async function sendOne() {
+  const t0 = performance.now(), opId = uuid();
+  let path, method, body;
+  const mine = [...S.mine.values()].filter(o => !o.deleted);
+  const r = Math.random();
+  if (mine.length < 5 || r < 0.6) {
+    const cid = pick(CUSTOMERS);
+    method = "POST"; path = `/customers/${cid}/orders`;
+    body = { operationId: opId, items: [{ sku: "sku-" + Math.floor(Math.random()*40), qty: 1 + Math.floor(Math.random()*3),
+             price: (Math.random()*90 + 1).toFixed(2) }] };
+  } else {
+    const o = pick(mine);
+    if (r < 0.97) { method = "PATCH"; body = { operationId: opId, status: pick(STATUSES) }; }
+    else { method = "DELETE"; body = { operationId: opId }; o.deleted = true; }
+    path = `/customers/${o.cid}/orders/${o.oid}`;
+  }
+  S.sent++;
+  try {
+    const res = await api(path, { method, body: JSON.stringify(body) });
+    S.accLat.push(performance.now() - t0); S.accLat = S.accLat.slice(-300);
+    if (res.status === 202 || res.status === 200) {
+      const j = await res.json(); S.acc++;
+      if (method === "POST") S.mine.set(j.orderId, { cid: path.split("/")[2], oid: j.orderId, deleted:false });
+      S.pending.set(opId, { at: Date.now(), checks: 0 });
+    } else S.err++;
+  } catch (e) { S.err++; }
+}
+
+async function pollPending() {
+  const due = [...S.pending.entries()].filter(([, p]) => Date.now() - p.at > 700 * (p.checks + 1)).slice(0, 8);
+  await Promise.all(due.map(async ([id, p]) => {
+    p.checks++;
+    try {
+      const j = await (await api(`/operations/${id}`)).json();
+      if (j.status === "DONE" || j.status === "REJECTED") {
+        S.pending.delete(id); S.done++; S.e2e.push((Date.now() - p.at) / 1000); S.e2e = S.e2e.slice(-300);
+      }
+    } catch (e) {}
+  }));
+}
+
+function toggleLoad() {
+  S.running = !S.running;
+  $("load-btn").textContent = S.running ? "Stop order traffic" : "Start order traffic";
+  clearInterval(S.timer);
+  if (S.running) S.timer = setInterval(() => { const n = +$("rate").value; for (let i=0;i<n;i++) setTimeout(sendOne, Math.random()*1000); }, 1000);
+}
+
+async function seed() { const r = await control("/demo/seed", {count:500, customers:20}); alert(JSON.stringify(await r.json())); }
+async function migrate(transform) { const r = await control("/migrations", {transform}); const j = await r.json(); if (r.status >= 300) alert(j.error); }
+async function resetAll() {
+  if (!confirm("Reset: back to Blue, empty Green, Blue and operations. Continue?")) return;
+  const r = await control("/demo/reset", {wipe:true});
+  S.mine.clear(); S.pending.clear(); Object.assign(S, {sent:0, acc:0, done:0, err:0, accLat:[], e2e:[]});
+  $("verify").textContent = ""; alert(JSON.stringify(await r.json()));
+}
+
+async function verify() {
+  $("verify").textContent = "checking every order this browser created…";
+  const byCustomer = {};
+  for (const o of S.mine.values()) (byCustomer[o.cid] ||= []).push(o);
+  let missing = 0, dup = 0, checked = 0, env = "";
+  for (const [cid, orders] of Object.entries(byCustomer)) {
+    const j = await (await api(`/customers/${cid}/orders`)).json(); env = j.env;
+    const counts = {}; for (const o of j.orders) counts[o.orderId] = (counts[o.orderId] || 0) + 1;
+    for (const o of orders) { if (o.deleted) continue; checked++; const n = counts[o.oid] || 0;
+      if (n === 0) missing++; else if (n > 1) dup += n - 1; }
+  }
+  $("verify").innerHTML = `checked <b>${checked}</b> orders in <b>${env}</b> through the public API: ` +
+    `<span class="${missing ? "bad" : "ok"}">${missing} missing</span>, <span class="${dup ? "bad" : "ok"}">${dup} duplicated</span>` +
+    (S.pending.size ? ` <span class="mute">(${S.pending.size} still being applied, verify again in a moment)</span>` : "");
+}
+
+async function refreshRcu() {
+  if (Date.now() - S.lastRcuAt < 5000) return; S.lastRcuAt = Date.now();
+  try { const r = await api(`/customers/c-007/orders`); const j = await r.json();
+        $("c-rcu").textContent = `${(+j.consumedRcu).toFixed(1)} (${j.env})`; } catch (e) {}
+}
+
+async function refreshStatus() {
+  try {
+    const s = await (await api("/status")).json(); S.status = s;
+    const c = s.control, m = s.migration || {};
+    for (const env of ["blue","green"]) {
+      $("env-" + env).classList.toggle("active", c.active === env);
+      $("b-" + env).textContent = c.active === env ? "ACTIVE" : "standby";
+      $("b-" + env).classList.toggle("on", c.active === env);
+    }
+    const syncing = ["SYNCING","VALIDATING","HOLD"].includes(c.phase);
+    $("flow").classList.toggle("live", syncing);
+    $("flow-text").textContent = syncing ? `copied ${m.copied||0} · synced ${m.synced||0}` : c.phase.toLowerCase();
+    $("green-info").textContent = m.migrationId ? `${m.migrationId} · transform ${m.transform}` : "";
+    $("blue-info").textContent = c.writes === "HELD" ? "writes HELD (fenced at epoch " + c.epoch + ")" : "";
+    const aborted = c.phase === "ABORTED", idx = PHASES.indexOf(c.phase);
+    $("phases").innerHTML = PHASES.map((p, i) => `<span class="phase ${p === c.phase ? "now" : (i < idx ? "done" : "")}">${p}</span>`).join("")
+      + (aborted ? `<span class="phase bad">ABORTED · users stayed on Blue</span>` : "");
+    $("k-epoch").textContent = c.epoch; $("k-writes").textContent = c.writes;
+    $("k-writes").className = c.writes === "HELD" ? "bad" : "ok";
+    $("k-waiting").textContent = s.queue.waiting + s.queue.inFlight;
+    $("k-held").textContent = m.writesHeldMs ?? "–";
+    $("report").innerHTML = s.reportUrl ? `Report: <a href="${s.reportUrl}" target="_blank">${m.migrationId}</a> · verdict <b class="${m.verdict === "PASS" ? "ok" : "bad"}">${m.verdict}</b>`
+      : (aborted ? `<span class="bad">Migration refused: ${c.abortReason || ""}</span>` : "");
+    const fmt = v => v ? JSON.stringify(Object.fromEntries(Object.entries(v).filter(([k]) => k !== "samples" || (v.samples||[]).length)), null, 1) : "not run yet";
+    $("val-c").textContent = fmt(m.validation_candidate); $("val-c").className = m.validation_candidate ? (m.validation_candidate.ok ? "ok" : "bad") : "mute";
+    $("val-f").textContent = fmt(m.validation_final); $("val-f").className = m.validation_final ? (m.validation_final.ok ? "ok" : "bad") : "mute";
+  } catch (e) {}
+}
+
+function draw() {
+  const cv = $("chart"), g = cv.getContext("2d"), W = cv.width, H = cv.height, now = Date.now();
+  S.series.push({ t: now, lat: p95(S.accLat.slice(-30)), q: S.status ? S.status.queue.waiting + S.status.queue.inFlight : 0,
+                  e2e: p95(S.e2e.slice(-30)), w: S.status && S.status.control.writes, a: S.status && S.status.control.active });
+  S.series = S.series.filter(p => now - p.t < 180000);
+  g.clearRect(0, 0, W, H); g.strokeStyle = "#26324a"; g.lineWidth = 1;
+  for (let y = 0; y <= 4; y++) { g.beginPath(); g.moveTo(0, y*H/4); g.lineTo(W, y*H/4); g.stroke(); }
+  const max = Math.max(50, ...S.series.map(p => Math.max(p.lat||0, (p.q||0)*5, (p.e2e||0)*100)));
+  const X = t => W - (now - t) / 180000 * W, Y = v => H - 4 - v / max * (H - 12);
+  S.series.forEach((p, i) => { const prev = S.series[i-1]; if (!prev) return;
+    if (p.w === "HELD") { g.fillStyle = "#ef444422"; g.fillRect(X(prev.t), 0, X(p.t) - X(prev.t) + 1, H); }
+    if (prev.a && p.a !== prev.a) { g.fillStyle = "#ef4444"; g.fillRect(X(p.t) - 1, 0, 2, H); } });
+  const line = (key, color, scale=1) => { g.strokeStyle = color; g.lineWidth = 2; g.beginPath(); let started = false;
+    for (const p of S.series) { if (p[key] == null) continue; const x = X(p.t), y = Y(p[key]*scale);
+      started ? g.lineTo(x, y) : g.moveTo(x, y); started = true; } g.stroke(); };
+  line("lat", "#7fb0ff"); line("q", "#f59e0b", 5); line("e2e", "#22c55e", 100);
+  g.fillStyle = "#8b98b4"; g.font = "11px system-ui"; g.fillText(`max ${Math.round(max)} ms · queue ×5`, 6, 12);
+}
+
+setInterval(() => {
+  $("c-sent").textContent = S.sent; $("c-acc").textContent = S.acc; $("c-done").textContent = S.done;
+  $("c-err").textContent = S.err; $("c-pending").textContent = S.pending.size;
+  const a = p95(S.accLat), e = p95(S.e2e);
+  $("c-p95").textContent = a ? Math.round(a) : "–"; $("c-e2e").textContent = e ? e.toFixed(1) : "–";
+  pollPending(); draw();
+}, 1000);
+setInterval(refreshStatus, 1000); setInterval(refreshRcu, 1000); refreshStatus();
+</script>
+</body>
+</html>

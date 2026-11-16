@@ -1,0 +1,86 @@
+{
+  "migrationId": "m-20261115-192543",
+  "transform": "v2",
+  "generatedAt": "2026-11-15T19:26:06.286+00:00",
+  "timeline": {
+    "startedAt": "2026-11-15T19:25:43.579+00:00",
+    "holdStartedAt": "2026-11-15T19:25:55.907+00:00",
+    "cutoverAt": "2026-11-15T19:26:02.339+00:00"
+  },
+  "writesHeldMs": 6432,
+  "queue": {
+    "atHold": 0,
+    "atCutover": 20,
+    "atReport": 2
+  },
+  "copy": {
+    "copied": 542,
+    "copySkippedNewer": 9,
+    "synced": 38,
+    "syncStale": 0
+  },
+  "validation": {
+    "validation_candidate": {
+      "mode": "candidate",
+      "blueOrders": 561,
+      "greenOrders": 560,
+      "matching": 558,
+      "lagging": 3,
+      "contentMismatch": 0,
+      "greenAhead": 0,
+      "extraInGreen": 0,
+      "tombstonesForHardDeletes": 0,
+      "probes": {
+        "functionalErrors": [],
+        "listRcuPerCustomer": {
+          "blue": 1,
+          "green": 1
+        },
+        "greenGetP95Ms": 93,
+        "p95LimitMs": 250,
+        "performanceOk": true
+      },
+      "syncDlq": 0,
+      "ok": true,
+      "reasons": []
+    },
+    "validation_final": {
+      "mode": "final",
+      "blueOrders": 569,
+      "greenOrders": 569,
+      "matching": 569,
+      "lagging": 0,
+      "contentMismatch": 0,
+      "greenAhead": 0,
+      "extraInGreen": 0,
+      "tombstonesForHardDeletes": 0,
+      "reconciled": 0,
+      "syncDlq": 0,
+      "ok": true,
+      "reasons": []
+    }
+  },
+  "operations": {
+    "total": 143,
+    "done": 141,
+    "rejected": 0,
+    "stillAccepted": 2,
+    "acceptedDuringMigration": 68,
+    "acceptedWhileWritesHeld": 20,
+    "acceptedWhileWritesHeldNowDone": 20,
+    "appliedByEnvironmentAndEpoch": {
+      "blue@1": 37,
+      "green@3": 29
+    },
+    "strandedFromBeforeCutover": 0,
+    "inFlightAtReport": 2
+  },
+  "integrity": {
+    "greenOrders": 583,
+    "missingCreates": 0,
+    "duplicateCreates": 0,
+    "missingSample": [],
+    "duplicateSample": []
+  },
+  "verdict": "PASS"
+}
