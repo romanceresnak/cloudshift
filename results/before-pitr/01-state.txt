@@ -1,0 +1,9 @@
+== PITR status
+cloudshift-control: DISABLED
+cloudshift-operations: DISABLED
+cloudshift-orders-v1: DISABLED
+cloudshift-orders-v2: DISABLED
+== Deletion protection (orders-v2)
+false
+== Live orders in Green
+3382

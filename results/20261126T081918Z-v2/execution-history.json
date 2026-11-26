@@ -1,0 +1,1242 @@
+{
+    "events": [
+        {
+            "timestamp": "2026-11-26T09:19:55.436000+01:00",
+            "type": "ExecutionStarted",
+            "id": 1,
+            "previousEventId": 0,
+            "executionStartedEventDetails": {
+                "input": "{\"migrationId\": \"m-20261126-081955\", \"transform\": \"v2\"}",
+                "inputDetails": {
+                    "truncated": false
+                },
+                "roleArn": "arn:aws:iam::255834079310:role/cloudshift-MigrationStateMachineRole-9AsMLNM2JqMn"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:55.453000+01:00",
+            "type": "TaskStateEntered",
+            "id": 2,
+            "previousEventId": 0,
+            "stateEnteredEventDetails": {
+                "name": "Preflight",
+                "input": "{\"migrationId\": \"m-20261126-081955\", \"transform\": \"v2\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:55.453000+01:00",
+            "type": "TaskScheduled",
+            "id": 3,
+            "previousEventId": 2,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-StepsFunction-St6ByU7VZxqs\",\"Payload\":{\"action\":\"preflight\",\"input\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\"}}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:55.504000+01:00",
+            "type": "TaskStarted",
+            "id": 4,
+            "previousEventId": 3,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.556000+01:00",
+            "type": "TaskSucceeded",
+            "id": 5,
+            "previousEventId": 4,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}]},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"b1269ba6-1946-4aa0-8171-fee230b64d77\"],\"Content-Length\":[\"357\"],\"Date\":[\"Thu, 26 Nov 2026 08:19:56 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=29ea6f502c21edd8;Sampled=0;Lineage=2:5899b8f8:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"357\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:19:56 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"b1269ba6-1946-4aa0-8171-fee230b64d77\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=29ea6f502c21edd8;Sampled=0;Lineage=2:5899b8f8:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"b1269ba6-1946-4aa0-8171-fee230b64d77\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "TaskStateExited",
+            "id": 6,
+            "previousEventId": 5,
+            "stateExitedEventDetails": {
+                "name": "Preflight",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}]}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "MapStateEntered",
+            "id": 7,
+            "previousEventId": 6,
+            "stateEnteredEventDetails": {
+                "name": "CopyExistingOrders",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}]}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "MapStateStarted",
+            "id": 8,
+            "previousEventId": 7,
+            "mapStateStartedEventDetails": {
+                "length": 4
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "MapIterationStarted",
+            "id": 9,
+            "previousEventId": 8,
+            "mapIterationStartedEventDetails": {
+                "name": "CopyExistingOrders",
+                "index": 0
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "MapIterationStarted",
+            "id": 10,
+            "previousEventId": 8,
+            "mapIterationStartedEventDetails": {
+                "name": "CopyExistingOrders",
+                "index": 1
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "MapIterationStarted",
+            "id": 11,
+            "previousEventId": 8,
+            "mapIterationStartedEventDetails": {
+                "name": "CopyExistingOrders",
+                "index": 2
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "MapIterationStarted",
+            "id": 12,
+            "previousEventId": 8,
+            "mapIterationStartedEventDetails": {
+                "name": "CopyExistingOrders",
+                "index": 3
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "TaskStateEntered",
+            "id": 13,
+            "previousEventId": 9,
+            "stateEnteredEventDetails": {
+                "name": "CopySegment",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "TaskScheduled",
+            "id": 14,
+            "previousEventId": 13,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-BackfillFunction-PYEPsDGw6JXA\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "TaskStateEntered",
+            "id": 15,
+            "previousEventId": 10,
+            "stateEnteredEventDetails": {
+                "name": "CopySegment",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "TaskScheduled",
+            "id": 16,
+            "previousEventId": 15,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-BackfillFunction-PYEPsDGw6JXA\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "TaskStateEntered",
+            "id": 17,
+            "previousEventId": 11,
+            "stateEnteredEventDetails": {
+                "name": "CopySegment",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "TaskScheduled",
+            "id": 18,
+            "previousEventId": 17,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-BackfillFunction-PYEPsDGw6JXA\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "TaskStateEntered",
+            "id": 19,
+            "previousEventId": 12,
+            "stateEnteredEventDetails": {
+                "name": "CopySegment",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.576000+01:00",
+            "type": "TaskScheduled",
+            "id": 20,
+            "previousEventId": 19,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-BackfillFunction-PYEPsDGw6JXA\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.620000+01:00",
+            "type": "TaskStarted",
+            "id": 21,
+            "previousEventId": 14,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.623000+01:00",
+            "type": "TaskStarted",
+            "id": 22,
+            "previousEventId": 18,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.623000+01:00",
+            "type": "TaskStarted",
+            "id": 23,
+            "previousEventId": 20,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:19:56.627000+01:00",
+            "type": "TaskStarted",
+            "id": 24,
+            "previousEventId": 16,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.376000+01:00",
+            "type": "TaskSucceeded",
+            "id": 25,
+            "previousEventId": 21,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4,\"startKey\":null,\"done\":true},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"12cec9b8-d60c-438a-b869-bb5e59074a7f\"],\"Content-Length\":[\"102\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:04 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=7459fd2fd7d10a18;Sampled=0;Lineage=2:8906ed95:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"102\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:04 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"12cec9b8-d60c-438a-b869-bb5e59074a7f\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=7459fd2fd7d10a18;Sampled=0;Lineage=2:8906ed95:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"12cec9b8-d60c-438a-b869-bb5e59074a7f\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.389000+01:00",
+            "type": "TaskStateExited",
+            "id": 26,
+            "previousEventId": 25,
+            "stateExitedEventDetails": {
+                "name": "CopySegment",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.389000+01:00",
+            "type": "ChoiceStateEntered",
+            "id": 27,
+            "previousEventId": 26,
+            "stateEnteredEventDetails": {
+                "name": "SegmentDone?",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.389000+01:00",
+            "type": "ChoiceStateExited",
+            "id": 28,
+            "previousEventId": 27,
+            "stateExitedEventDetails": {
+                "name": "SegmentDone?",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.389000+01:00",
+            "type": "SucceedStateEntered",
+            "id": 29,
+            "previousEventId": 28,
+            "stateEnteredEventDetails": {
+                "name": "SegmentCopied",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.389000+01:00",
+            "type": "SucceedStateExited",
+            "id": 30,
+            "previousEventId": 29,
+            "stateExitedEventDetails": {
+                "name": "SegmentCopied",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.389000+01:00",
+            "type": "MapIterationSucceeded",
+            "id": 31,
+            "previousEventId": 30,
+            "mapIterationSucceededEventDetails": {
+                "name": "CopyExistingOrders",
+                "index": 0
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.499000+01:00",
+            "type": "TaskSucceeded",
+            "id": 32,
+            "previousEventId": 23,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4,\"startKey\":null,\"done\":true},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"cb664328-cf0d-4ad4-8fd7-4e2bdbbca6de\"],\"Content-Length\":[\"102\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:04 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=183afcaf93aade4f;Sampled=0;Lineage=2:8906ed95:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"102\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:04 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"cb664328-cf0d-4ad4-8fd7-4e2bdbbca6de\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=183afcaf93aade4f;Sampled=0;Lineage=2:8906ed95:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"cb664328-cf0d-4ad4-8fd7-4e2bdbbca6de\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.508000+01:00",
+            "type": "TaskSucceeded",
+            "id": 33,
+            "previousEventId": 24,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4,\"startKey\":null,\"done\":true},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"0c087c51-de88-4b5e-bb78-24d692cf0834\"],\"Content-Length\":[\"102\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:04 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=1ee02affa1b53042;Sampled=0;Lineage=2:8906ed95:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"102\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:04 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"0c087c51-de88-4b5e-bb78-24d692cf0834\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=1ee02affa1b53042;Sampled=0;Lineage=2:8906ed95:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"0c087c51-de88-4b5e-bb78-24d692cf0834\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "TaskStateExited",
+            "id": 34,
+            "previousEventId": 32,
+            "stateExitedEventDetails": {
+                "name": "CopySegment",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "TaskStateExited",
+            "id": 35,
+            "previousEventId": 33,
+            "stateExitedEventDetails": {
+                "name": "CopySegment",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "ChoiceStateEntered",
+            "id": 36,
+            "previousEventId": 34,
+            "stateEnteredEventDetails": {
+                "name": "SegmentDone?",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "ChoiceStateExited",
+            "id": 37,
+            "previousEventId": 36,
+            "stateExitedEventDetails": {
+                "name": "SegmentDone?",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "ChoiceStateEntered",
+            "id": 38,
+            "previousEventId": 35,
+            "stateEnteredEventDetails": {
+                "name": "SegmentDone?",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "ChoiceStateExited",
+            "id": 39,
+            "previousEventId": 38,
+            "stateExitedEventDetails": {
+                "name": "SegmentDone?",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "SucceedStateEntered",
+            "id": 40,
+            "previousEventId": 37,
+            "stateEnteredEventDetails": {
+                "name": "SegmentCopied",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "SucceedStateExited",
+            "id": 41,
+            "previousEventId": 40,
+            "stateExitedEventDetails": {
+                "name": "SegmentCopied",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "MapIterationSucceeded",
+            "id": 42,
+            "previousEventId": 41,
+            "mapIterationSucceededEventDetails": {
+                "name": "CopyExistingOrders",
+                "index": 3
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "SucceedStateEntered",
+            "id": 43,
+            "previousEventId": 39,
+            "stateEnteredEventDetails": {
+                "name": "SegmentCopied",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "SucceedStateExited",
+            "id": 44,
+            "previousEventId": 43,
+            "stateExitedEventDetails": {
+                "name": "SegmentCopied",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.516000+01:00",
+            "type": "MapIterationSucceeded",
+            "id": 45,
+            "previousEventId": 44,
+            "mapIterationSucceededEventDetails": {
+                "name": "CopyExistingOrders",
+                "index": 1
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.581000+01:00",
+            "type": "TaskSucceeded",
+            "id": 46,
+            "previousEventId": 22,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4,\"startKey\":null,\"done\":true},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"2f82115e-e1cb-4deb-b333-0996b07fe96d\"],\"Content-Length\":[\"102\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:04 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=3a5dc4f551d4b306;Sampled=0;Lineage=2:8906ed95:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"102\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:04 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"2f82115e-e1cb-4deb-b333-0996b07fe96d\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=3a5dc4f551d4b306;Sampled=0;Lineage=2:8906ed95:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"2f82115e-e1cb-4deb-b333-0996b07fe96d\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "TaskStateExited",
+            "id": 47,
+            "previousEventId": 46,
+            "stateExitedEventDetails": {
+                "name": "CopySegment",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "ChoiceStateEntered",
+            "id": 48,
+            "previousEventId": 47,
+            "stateEnteredEventDetails": {
+                "name": "SegmentDone?",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "ChoiceStateExited",
+            "id": 49,
+            "previousEventId": 48,
+            "stateExitedEventDetails": {
+                "name": "SegmentDone?",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "SucceedStateEntered",
+            "id": 50,
+            "previousEventId": 49,
+            "stateEnteredEventDetails": {
+                "name": "SegmentCopied",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "SucceedStateExited",
+            "id": 51,
+            "previousEventId": 50,
+            "stateExitedEventDetails": {
+                "name": "SegmentCopied",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4,\"startKey\":null,\"done\":true}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "MapIterationSucceeded",
+            "id": 52,
+            "previousEventId": 51,
+            "mapIterationSucceededEventDetails": {
+                "name": "CopyExistingOrders",
+                "index": 2
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "MapStateSucceeded",
+            "id": 53,
+            "previousEventId": 52
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "MapStateExited",
+            "id": 54,
+            "previousEventId": 52,
+            "stateExitedEventDetails": {
+                "name": "CopyExistingOrders",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}]}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "TaskStateEntered",
+            "id": 55,
+            "previousEventId": 54,
+            "stateEnteredEventDetails": {
+                "name": "MarkValidating",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}]}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.595000+01:00",
+            "type": "TaskScheduled",
+            "id": 56,
+            "previousEventId": 55,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-StepsFunction-St6ByU7VZxqs\",\"Payload\":{\"action\":\"phase\",\"phase\":\"VALIDATING\",\"input\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}]}}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.646000+01:00",
+            "type": "TaskStarted",
+            "id": 57,
+            "previousEventId": 56,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.710000+01:00",
+            "type": "TaskSucceeded",
+            "id": 58,
+            "previousEventId": 57,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\"},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"9751b7f5-3d30-4a1a-9f99-f2a8f6908f1c\"],\"Content-Length\":[\"380\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:04 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=6e2d3188c2397a45;Sampled=0;Lineage=2:5899b8f8:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"380\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:04 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"9751b7f5-3d30-4a1a-9f99-f2a8f6908f1c\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=6e2d3188c2397a45;Sampled=0;Lineage=2:5899b8f8:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"9751b7f5-3d30-4a1a-9f99-f2a8f6908f1c\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.724000+01:00",
+            "type": "TaskStateExited",
+            "id": 59,
+            "previousEventId": 58,
+            "stateExitedEventDetails": {
+                "name": "MarkValidating",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\"}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.724000+01:00",
+            "type": "TaskStateEntered",
+            "id": 60,
+            "previousEventId": 59,
+            "stateEnteredEventDetails": {
+                "name": "ValidateCandidate",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.724000+01:00",
+            "type": "TaskScheduled",
+            "id": 61,
+            "previousEventId": 60,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-ValidateFunction-YMbMqOWbMyJN\",\"Payload\":{\"mode\":\"candidate\",\"input\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\"}}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:04.767000+01:00",
+            "type": "TaskStarted",
+            "id": 62,
+            "previousEventId": 61,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.764000+01:00",
+            "type": "TaskSucceeded",
+            "id": 63,
+            "previousEventId": 62,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[]},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"73abdda2-e9d3-400a-9454-4ebacf02275f\"],\"Content-Length\":[\"830\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:06 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=7bbf18bb2bb7186d;Sampled=0;Lineage=2:b0d795c6:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"830\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:06 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"73abdda2-e9d3-400a-9454-4ebacf02275f\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=7bbf18bb2bb7186d;Sampled=0;Lineage=2:b0d795c6:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"73abdda2-e9d3-400a-9454-4ebacf02275f\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.776000+01:00",
+            "type": "TaskStateExited",
+            "id": 64,
+            "previousEventId": 63,
+            "stateExitedEventDetails": {
+                "name": "ValidateCandidate",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[]}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.776000+01:00",
+            "type": "ChoiceStateEntered",
+            "id": 65,
+            "previousEventId": 64,
+            "stateEnteredEventDetails": {
+                "name": "CandidateOk?",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[]}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.776000+01:00",
+            "type": "ChoiceStateExited",
+            "id": 66,
+            "previousEventId": 65,
+            "stateExitedEventDetails": {
+                "name": "CandidateOk?",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[]}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.776000+01:00",
+            "type": "TaskStateEntered",
+            "id": 67,
+            "previousEventId": 66,
+            "stateEnteredEventDetails": {
+                "name": "HoldWrites",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[]}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.776000+01:00",
+            "type": "TaskScheduled",
+            "id": 68,
+            "previousEventId": 67,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-StepsFunction-St6ByU7VZxqs\",\"Payload\":{\"action\":\"hold\",\"input\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[]}}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.816000+01:00",
+            "type": "TaskStarted",
+            "id": 69,
+            "previousEventId": 68,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.972000+01:00",
+            "type": "TaskSucceeded",
+            "id": 70,
+            "previousEventId": 69,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"4b6b656c-f847-4232-8450-2f7cdee44c6b\"],\"Content-Length\":[\"847\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:06 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=55a9116fe21b5da8;Sampled=0;Lineage=2:5899b8f8:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"847\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:06 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"4b6b656c-f847-4232-8450-2f7cdee44c6b\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=55a9116fe21b5da8;Sampled=0;Lineage=2:5899b8f8:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"4b6b656c-f847-4232-8450-2f7cdee44c6b\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.989000+01:00",
+            "type": "TaskStateExited",
+            "id": 71,
+            "previousEventId": 70,
+            "stateExitedEventDetails": {
+                "name": "HoldWrites",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.989000+01:00",
+            "type": "TaskStateEntered",
+            "id": 72,
+            "previousEventId": 71,
+            "stateEnteredEventDetails": {
+                "name": "PauseQueueConsumer",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:06.989000+01:00",
+            "type": "TaskScheduled",
+            "id": 73,
+            "previousEventId": 72,
+            "taskScheduledEventDetails": {
+                "resourceType": "aws-sdk:lambda",
+                "resource": "updateEventSourceMapping",
+                "region": "eu-west-1",
+                "parameters": "{\"Uuid\":\"bcbd3fbe-3ec0-4444-9db2-b129df88766c\",\"Enabled\":false}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:07.025000+01:00",
+            "type": "TaskStarted",
+            "id": 74,
+            "previousEventId": 73,
+            "taskStartedEventDetails": {
+                "resourceType": "aws-sdk:lambda",
+                "resource": "updateEventSourceMapping"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:07.183000+01:00",
+            "type": "TaskSucceeded",
+            "id": 75,
+            "previousEventId": 74,
+            "taskSucceededEventDetails": {
+                "resourceType": "aws-sdk:lambda",
+                "resource": "updateEventSourceMapping",
+                "output": "{\"BatchSize\":10,\"EventSourceArn\":\"arn:aws:sqs:eu-west-1:255834079310:cloudshift-orders.fifo\",\"EventSourceMappingArn\":\"arn:aws:lambda:eu-west-1:255834079310:event-source-mapping:bcbd3fbe-3ec0-4444-9db2-b129df88766c\",\"FunctionArn\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-WriterFunction-MvwxyJF6Wx9v\",\"FunctionResponseTypes\":[\"ReportBatchItemFailures\"],\"LastModified\":\"2026-11-26T08:20:07.167Z\",\"MaximumBatchingWindowInSeconds\":0,\"State\":\"Disabling\",\"StateTransitionReason\":\"USER_INITIATED\",\"Uuid\":\"bcbd3fbe-3ec0-4444-9db2-b129df88766c\"}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:07.197000+01:00",
+            "type": "TaskStateExited",
+            "id": 76,
+            "previousEventId": 75,
+            "stateExitedEventDetails": {
+                "name": "PauseQueueConsumer",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:07.197000+01:00",
+            "type": "WaitStateEntered",
+            "id": 77,
+            "previousEventId": 76,
+            "stateEnteredEventDetails": {
+                "name": "LetStreamDrain",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:09.238000+01:00",
+            "type": "WaitStateExited",
+            "id": 78,
+            "previousEventId": 77,
+            "stateExitedEventDetails": {
+                "name": "LetStreamDrain",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:09.238000+01:00",
+            "type": "TaskStateEntered",
+            "id": 79,
+            "previousEventId": 78,
+            "stateEnteredEventDetails": {
+                "name": "ValidateFinal",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:09.238000+01:00",
+            "type": "TaskScheduled",
+            "id": 80,
+            "previousEventId": 79,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-ValidateFunction-YMbMqOWbMyJN\",\"Payload\":{\"mode\":\"final\",\"input\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"candidate\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21}}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:09.271000+01:00",
+            "type": "TaskStarted",
+            "id": 81,
+            "previousEventId": 80,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.095000+01:00",
+            "type": "TaskSucceeded",
+            "id": 82,
+            "previousEventId": 81,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]}},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"b587e28c-da7a-4683-adeb-c75140d0946d\"],\"Content-Length\":[\"1102\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:10 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=52d19ba6a5a66141;Sampled=0;Lineage=2:b0d795c6:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"1102\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:10 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"b587e28c-da7a-4683-adeb-c75140d0946d\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=52d19ba6a5a66141;Sampled=0;Lineage=2:b0d795c6:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"b587e28c-da7a-4683-adeb-c75140d0946d\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.110000+01:00",
+            "type": "TaskStateExited",
+            "id": 83,
+            "previousEventId": 82,
+            "stateExitedEventDetails": {
+                "name": "ValidateFinal",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]}}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.110000+01:00",
+            "type": "ChoiceStateEntered",
+            "id": 84,
+            "previousEventId": 83,
+            "stateEnteredEventDetails": {
+                "name": "FinalOk?",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]}}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.110000+01:00",
+            "type": "ChoiceStateExited",
+            "id": 85,
+            "previousEventId": 84,
+            "stateExitedEventDetails": {
+                "name": "FinalOk?",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]}}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.110000+01:00",
+            "type": "TaskStateEntered",
+            "id": 86,
+            "previousEventId": 85,
+            "stateEnteredEventDetails": {
+                "name": "Cutover",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]}}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.110000+01:00",
+            "type": "TaskScheduled",
+            "id": 87,
+            "previousEventId": 86,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-StepsFunction-St6ByU7VZxqs\",\"Payload\":{\"action\":\"cutover\",\"input\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]}}}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.149000+01:00",
+            "type": "TaskStarted",
+            "id": 88,
+            "previousEventId": 87,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.230000+01:00",
+            "type": "TaskSucceeded",
+            "id": 89,
+            "previousEventId": 88,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"cutoverEpoch\":22,\"writesHeldMs\":3326},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"a38f711b-5765-40c9-82d4-6c68f42e15e4\"],\"Content-Length\":[\"1144\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:10 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=03ac1ccea27b0b7b;Sampled=0;Lineage=2:5899b8f8:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"1144\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:10 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"a38f711b-5765-40c9-82d4-6c68f42e15e4\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=03ac1ccea27b0b7b;Sampled=0;Lineage=2:5899b8f8:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"a38f711b-5765-40c9-82d4-6c68f42e15e4\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.250000+01:00",
+            "type": "TaskStateExited",
+            "id": 90,
+            "previousEventId": 89,
+            "stateExitedEventDetails": {
+                "name": "Cutover",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"cutoverEpoch\":22,\"writesHeldMs\":3326}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.250000+01:00",
+            "type": "TaskStateEntered",
+            "id": 91,
+            "previousEventId": 90,
+            "stateEnteredEventDetails": {
+                "name": "ResumeQueueConsumer",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"cutoverEpoch\":22,\"writesHeldMs\":3326}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.250000+01:00",
+            "type": "TaskScheduled",
+            "id": 92,
+            "previousEventId": 91,
+            "taskScheduledEventDetails": {
+                "resourceType": "aws-sdk:lambda",
+                "resource": "updateEventSourceMapping",
+                "region": "eu-west-1",
+                "parameters": "{\"Uuid\":\"bcbd3fbe-3ec0-4444-9db2-b129df88766c\",\"Enabled\":true}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.293000+01:00",
+            "type": "TaskStarted",
+            "id": 93,
+            "previousEventId": 92,
+            "taskStartedEventDetails": {
+                "resourceType": "aws-sdk:lambda",
+                "resource": "updateEventSourceMapping"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.477000+01:00",
+            "type": "TaskSucceeded",
+            "id": 94,
+            "previousEventId": 93,
+            "taskSucceededEventDetails": {
+                "resourceType": "aws-sdk:lambda",
+                "resource": "updateEventSourceMapping",
+                "output": "{\"BatchSize\":10,\"EventSourceArn\":\"arn:aws:sqs:eu-west-1:255834079310:cloudshift-orders.fifo\",\"EventSourceMappingArn\":\"arn:aws:lambda:eu-west-1:255834079310:event-source-mapping:bcbd3fbe-3ec0-4444-9db2-b129df88766c\",\"FunctionArn\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-WriterFunction-MvwxyJF6Wx9v\",\"FunctionResponseTypes\":[\"ReportBatchItemFailures\"],\"LastModified\":\"2026-11-26T08:20:10.458Z\",\"MaximumBatchingWindowInSeconds\":0,\"State\":\"Enabling\",\"StateTransitionReason\":\"USER_INITIATED\",\"Uuid\":\"bcbd3fbe-3ec0-4444-9db2-b129df88766c\"}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.494000+01:00",
+            "type": "TaskStateExited",
+            "id": 95,
+            "previousEventId": 94,
+            "stateExitedEventDetails": {
+                "name": "ResumeQueueConsumer",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"cutoverEpoch\":22,\"writesHeldMs\":3326}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.494000+01:00",
+            "type": "TaskStateEntered",
+            "id": 96,
+            "previousEventId": 95,
+            "stateEnteredEventDetails": {
+                "name": "Report",
+                "input": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"cutoverEpoch\":22,\"writesHeldMs\":3326}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.494000+01:00",
+            "type": "TaskScheduled",
+            "id": 97,
+            "previousEventId": 96,
+            "taskScheduledEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "region": "eu-west-1",
+                "parameters": "{\"FunctionName\":\"arn:aws:lambda:eu-west-1:255834079310:function:cloudshift-StepsFunction-St6ByU7VZxqs\",\"Payload\":{\"action\":\"report\",\"input\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"cutoverEpoch\":22,\"writesHeldMs\":3326}}}"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:10.536000+01:00",
+            "type": "TaskStarted",
+            "id": 98,
+            "previousEventId": 97,
+            "taskStartedEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke"
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:45.119000+01:00",
+            "type": "TaskSucceeded",
+            "id": 99,
+            "previousEventId": 98,
+            "taskSucceededEventDetails": {
+                "resourceType": "lambda",
+                "resource": "invoke",
+                "output": "{\"ExecutedVersion\":\"$LATEST\",\"Payload\":{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"cutoverEpoch\":22,\"writesHeldMs\":3326,\"verdict\":\"PASS\",\"reportKey\":\"reports/m-20261126-081955.html\"},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"X-Amz-Executed-Version\":[\"$LATEST\"],\"x-amzn-Remapped-Content-Length\":[\"0\"],\"Connection\":[\"keep-alive\"],\"x-amzn-RequestId\":[\"7be882f0-648a-45db-8e9e-d36607ea5117\"],\"Content-Length\":[\"1210\"],\"Date\":[\"Thu, 26 Nov 2026 08:20:45 GMT\"],\"X-Amzn-Trace-Id\":[\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=7644a86bb4515cdf;Sampled=0;Lineage=2:5899b8f8:0\"],\"Content-Type\":[\"application/json\"]},\"HttpHeaders\":{\"Connection\":\"keep-alive\",\"Content-Length\":\"1210\",\"Content-Type\":\"application/json\",\"Date\":\"Thu, 26 Nov 2026 08:20:45 GMT\",\"X-Amz-Executed-Version\":\"$LATEST\",\"x-amzn-Remapped-Content-Length\":\"0\",\"x-amzn-RequestId\":\"7be882f0-648a-45db-8e9e-d36607ea5117\",\"X-Amzn-Trace-Id\":\"Root=1-6b07ebab-3dcd67954cfb4e2b05809336;Parent=7644a86bb4515cdf;Sampled=0;Lineage=2:5899b8f8:0\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"7be882f0-648a-45db-8e9e-d36607ea5117\"},\"StatusCode\":200}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:45.133000+01:00",
+            "type": "TaskStateExited",
+            "id": 100,
+            "previousEventId": 99,
+            "stateExitedEventDetails": {
+                "name": "Report",
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"cutoverEpoch\":22,\"writesHeldMs\":3326,\"verdict\":\"PASS\",\"reportKey\":\"reports/m-20261126-081955.html\"}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-11-26T09:20:45.158000+01:00",
+            "type": "ExecutionSucceeded",
+            "id": 101,
+            "previousEventId": 100,
+            "executionSucceededEventDetails": {
+                "output": "{\"migrationId\":\"m-20261126-081955\",\"transform\":\"v2\",\"segments\":[{\"migrationId\":\"m-20261126-081955\",\"segment\":0,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":1,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":2,\"totalSegments\":4},{\"migrationId\":\"m-20261126-081955\",\"segment\":3,\"totalSegments\":4}],\"phase\":\"VALIDATING\",\"mode\":\"final\",\"validation_candidate\":{\"mode\":\"candidate\",\"blueOrders\":2238,\"greenOrders\":2234,\"matching\":2231,\"lagging\":7,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"probes\":{\"functionalErrors\":[],\"listRcuPerCustomer\":{\"blue\":59.5,\"green\":7.6},\"greenGetP95Ms\":6.6,\"p95LimitMs\":250,\"performanceOk\":true},\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"ok\":true,\"reasons\":[],\"holdEpoch\":21,\"validation_final\":{\"mode\":\"final\",\"blueOrders\":2243,\"greenOrders\":2243,\"matching\":2243,\"lagging\":0,\"contentMismatch\":0,\"greenAhead\":0,\"extraInGreen\":0,\"tombstonesForHardDeletes\":0,\"reconciled\":0,\"syncDlq\":0,\"ok\":true,\"reasons\":[]},\"cutoverEpoch\":22,\"writesHeldMs\":3326,\"verdict\":\"PASS\",\"reportKey\":\"reports/m-20261126-081955.html\"}",
+                "outputDetails": {
+                    "truncated": false
+                }
+            }
+        }
+    ]
+}

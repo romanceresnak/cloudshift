@@ -1,0 +1,7 @@
+== 2026-11-26T14:27:44Z operator mistake: POST /demo/reset
+{"reset": true, "active": "blue", "wiped": false}
+== Items in Green after the mistake
+0
+== Try to restore Green to the moment before the mistake
+
+An error occurred (PointInTimeRecoveryUnavailableException) when calling the RestoreTableToPointInTime operation: Point in time recovery is not enabled for table 'cloudshift-orders-v2'

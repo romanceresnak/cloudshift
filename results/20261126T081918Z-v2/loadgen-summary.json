@@ -1,0 +1,34 @@
+{
+  "url": "https://6w7d6b3tc8.execute-api.eu-west-1.amazonaws.com",
+  "seconds": 240,
+  "rate": 10.0,
+  "sent": 2400,
+  "httpCodes": {
+    "202": 2369,
+    "503": 31
+  },
+  "accepted": 2369,
+  "acceptMs": {
+    "p50": 335.8,
+    "p95": 794.4,
+    "max": 2793.5
+  },
+  "acceptToAppliedS": {
+    "p50": 0.39,
+    "p95": 10.05,
+    "max": 17.31
+  },
+  "operations": {
+    "done": 2369,
+    "rejected": 0,
+    "neverApplied": 0
+  },
+  "orders": {
+    "envAtCheck": "green",
+    "createdByClient": 1382,
+    "alive": 1310,
+    "missing": 0,
+    "duplicated": 0,
+    "deletedButVisible": 0
+  }
+}

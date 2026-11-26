@@ -1,0 +1,86 @@
+{
+  "migrationId": "m-20261126-081955",
+  "transform": "v2",
+  "generatedAt": "2026-11-26T08:20:44.831+00:00",
+  "timeline": {
+    "startedAt": "2026-11-26T08:19:56.532+00:00",
+    "holdStartedAt": "2026-11-26T08:20:06.876+00:00",
+    "cutoverAt": "2026-11-26T08:20:10.202+00:00"
+  },
+  "writesHeldMs": 3326,
+  "queue": {
+    "atHold": 2,
+    "atCutover": 29,
+    "atReport": 0
+  },
+  "copy": {
+    "copied": 2175,
+    "copySkippedNewer": 30,
+    "synced": 96,
+    "syncStale": 0
+  },
+  "validation": {
+    "validation_candidate": {
+      "blueOrders": 2238,
+      "contentMismatch": 0,
+      "extraInGreen": 0,
+      "greenAhead": 0,
+      "greenOrders": 2234,
+      "lagging": 7,
+      "matching": 2231,
+      "mode": "candidate",
+      "ok": true,
+      "probes": {
+        "functionalErrors": [],
+        "greenGetP95Ms": 6.6,
+        "listRcuPerCustomer": {
+          "blue": 59.5,
+          "green": 7.6
+        },
+        "p95LimitMs": 250,
+        "performanceOk": true
+      },
+      "reasons": [],
+      "syncDlq": 0,
+      "tombstonesForHardDeletes": 0
+    },
+    "validation_final": {
+      "blueOrders": 2243,
+      "contentMismatch": 0,
+      "extraInGreen": 0,
+      "greenAhead": 0,
+      "greenOrders": 2243,
+      "lagging": 0,
+      "matching": 2243,
+      "mode": "final",
+      "ok": true,
+      "reasons": [],
+      "reconciled": 0,
+      "syncDlq": 0,
+      "tombstonesForHardDeletes": 0
+    }
+  },
+  "operations": {
+    "total": 761,
+    "done": 760,
+    "rejected": 0,
+    "stillAccepted": 1,
+    "acceptedDuringMigration": 448,
+    "acceptedWhileWritesHeld": 33,
+    "acceptedWhileWritesHeldNowDone": 33,
+    "appliedByEnvironmentAndEpoch": {
+      "green@22": 353,
+      "blue@20": 94
+    },
+    "strandedFromBeforeCutover": 0,
+    "inFlightAtReport": 1
+  },
+  "integrity": {
+    "greenOrders": 2445,
+    "missingCreates": 0,
+    "duplicateCreates": 0,
+    "missingSample": [],
+    "duplicateSample": []
+  },
+  "verdict": "PASS"
+}
