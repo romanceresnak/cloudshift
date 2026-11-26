@@ -111,6 +111,16 @@ python3 -m pytest -q tests
 - Full-table validation. Fine for thousands of orders; for millions you would compare per-segment checksums.
 - `/demo/seed` and `/demo/reset` are demo helpers behind a shared key, and the order API has no authentication at all. Remove the helpers and put real auth (Cognito, IAM or a Lambda authorizer) in front of the API before real users touch it.
 
+## Recovery (REL09-BP01)
+
+All four tables have point-in-time recovery (35 days, per-second granularity) and deletion protection. To undo a bad write, a wrong reset or a transformation bug found after the cutover:
+
+```bash
+./scripts/restore.sh cloudshift-orders-v2 2026-11-26T14:27:00Z   # a moment before the mistake, UTC
+```
+
+The script restores the table into `<table>-restored`, copies every item back into the original table (same name, so the stack and the API need no change), prints item counts before and after and the total time, and deletes the temporary table. The copy is a merge: restored items overwrite current ones, items created after the timestamp stay, and items deleted after the timestamp come back. `destroy.sh` switches deletion protection off before it deletes the stack; PITR history goes with the tables.
+
 ## Clean up
 
 ```bash

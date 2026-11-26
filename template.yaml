@@ -41,6 +41,8 @@ Resources:
     Properties:
       TableName: !Sub ${Prefix}-control
       BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      DeletionProtectionEnabled: true
       AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
       KeySchema: [{ AttributeName: pk, KeyType: HASH }]
 
@@ -49,6 +51,8 @@ Resources:
     Properties:
       TableName: !Sub ${Prefix}-operations
       BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      DeletionProtectionEnabled: true
       AttributeDefinitions: [{ AttributeName: operationId, AttributeType: S }]
       KeySchema: [{ AttributeName: operationId, KeyType: HASH }]
       TimeToLiveSpecification: { AttributeName: ttl, Enabled: true }
@@ -58,6 +62,8 @@ Resources:
     Properties:
       TableName: !Sub ${Prefix}-orders-v1
       BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      DeletionProtectionEnabled: true
       AttributeDefinitions: [{ AttributeName: orderId, AttributeType: S }]
       KeySchema: [{ AttributeName: orderId, KeyType: HASH }]
       StreamSpecification: { StreamViewType: NEW_AND_OLD_IMAGES }
@@ -67,6 +73,8 @@ Resources:
     Properties:
       TableName: !Sub ${Prefix}-orders-v2
       BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      DeletionProtectionEnabled: true
       AttributeDefinitions:
         - { AttributeName: PK, AttributeType: S }
         - { AttributeName: SK, AttributeType: S }
