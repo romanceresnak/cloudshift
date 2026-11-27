@@ -1,0 +1,86 @@
+{
+  "migrationId": "m-20261126-143454",
+  "transform": "v2",
+  "generatedAt": "2026-11-26T14:36:42.512+00:00",
+  "timeline": {
+    "startedAt": "2026-11-26T14:34:55.808+00:00",
+    "holdStartedAt": "2026-11-26T14:35:06.936+00:00",
+    "cutoverAt": "2026-11-26T14:35:10.485+00:00"
+  },
+  "writesHeldMs": 3549,
+  "queue": {
+    "atHold": 1,
+    "atCutover": 36,
+    "atReport": 1
+  },
+  "copy": {
+    "copied": 2169,
+    "copySkippedNewer": 30,
+    "synced": 112,
+    "syncStale": 0
+  },
+  "validation": {
+    "validation_candidate": {
+      "blueOrders": 2243,
+      "contentMismatch": 0,
+      "extraInGreen": 0,
+      "greenAhead": 0,
+      "greenOrders": 2239,
+      "lagging": 6,
+      "matching": 2237,
+      "mode": "candidate",
+      "ok": true,
+      "probes": {
+        "functionalErrors": [],
+        "greenGetP95Ms": 5.2,
+        "listRcuPerCustomer": {
+          "blue": 60,
+          "green": 8.4
+        },
+        "p95LimitMs": 250,
+        "performanceOk": true
+      },
+      "reasons": [],
+      "syncDlq": 0,
+      "tombstonesForHardDeletes": 0
+    },
+    "validation_final": {
+      "blueOrders": 2253,
+      "contentMismatch": 0,
+      "extraInGreen": 0,
+      "greenAhead": 0,
+      "greenOrders": 2253,
+      "lagging": 0,
+      "matching": 2253,
+      "mode": "final",
+      "ok": true,
+      "reasons": [],
+      "reconciled": 0,
+      "syncDlq": 0,
+      "tombstonesForHardDeletes": 0
+    }
+  },
+  "operations": {
+    "total": 1359,
+    "done": 1357,
+    "rejected": 1,
+    "stillAccepted": 1,
+    "acceptedDuringMigration": 1053,
+    "acceptedWhileWritesHeld": 35,
+    "acceptedWhileWritesHeldNowDone": 35,
+    "appliedByEnvironmentAndEpoch": {
+      "green@26": 941,
+      "blue@24": 110
+    },
+    "strandedFromBeforeCutover": 0,
+    "inFlightAtReport": 1
+  },
+  "integrity": {
+    "greenOrders": 2813,
+    "missingCreates": 0,
+    "duplicateCreates": 0,
+    "missingSample": [],
+    "duplicateSample": []
+  },
+  "verdict": "PASS"
+}

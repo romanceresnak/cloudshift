@@ -1,0 +1,40 @@
+== 2026-11-26T15:00:41Z items in Green before the mistake
+3459
+== 2026-11-26T15:00:47Z operator mistake: POST /demo/reset
+{"reset": true, "active": "blue", "wiped": false}
+== Items in Green after the mistake
+0
+== waiting 6 min (PITR restorable time lags ~5 min)
+== restore Green to 2026-11-26T15:00:41Z
+== cloudshift-orders-v2: items before restore: 0
+== restoring cloudshift-orders-v2 as of 2026-11-26T15:00:41Z into cloudshift-orders-v2-restored
+CREATING
+   16:06:55 cloudshift-orders-v2-restored is CREATING
+   16:07:11 cloudshift-orders-v2-restored is CREATING
+   16:07:27 cloudshift-orders-v2-restored is CREATING
+   16:07:44 cloudshift-orders-v2-restored is CREATING
+   16:08:00 cloudshift-orders-v2-restored is CREATING
+   16:08:16 cloudshift-orders-v2-restored is CREATING
+   16:08:32 cloudshift-orders-v2-restored is CREATING
+   16:08:48 cloudshift-orders-v2-restored is CREATING
+   16:09:04 cloudshift-orders-v2-restored is CREATING
+   16:09:20 cloudshift-orders-v2-restored is CREATING
+   16:09:36 cloudshift-orders-v2-restored is CREATING
+   16:09:52 cloudshift-orders-v2-restored is CREATING
+   16:10:08 cloudshift-orders-v2-restored is CREATING
+   16:10:24 cloudshift-orders-v2-restored is CREATING
+   16:10:40 cloudshift-orders-v2-restored is CREATING
+== cloudshift-orders-v2-restored is ACTIVE after 245 s, items: 3459
+== copying items from cloudshift-orders-v2-restored back into cloudshift-orders-v2
+   copied 1000
+   copied 2000
+   copied 3000
+   copied 3459
+== cloudshift-orders-v2: items after restore: 3459 (copied 3459)
+== total restore time: 379 s
+== deleting cloudshift-orders-v2-restored
+ACTIVE
+DELETING
+== done
+== Items in Green after restore
+3459
